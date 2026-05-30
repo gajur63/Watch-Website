@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single Product Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        .single-product-image-section {
+            width: 39%;
+            padding-left: 30px;
+        }
+        .single-product-content-section {
+            width: 50%;
+            padding-right: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER START HERE -->
+    <header>
+        <iframe src="header.html" width="100%" height="220" frameborder="0" scrolling="no"></iframe>
+    </header>
+    <!-- HEADER END HERE -->
+
+    <main>
+        <section id="single-product-main-container" style="display: flex; align-items: center; justify-content: center;">
+            <!-- Dynamic Image Section -->
+            <div class="single-product-image-section">
+                <img src="" alt="Product Image" style="border-radius: 8px;">
+            </div>
+
+            <!-- Dynamic Content Section -->
+            <div class="single-product-content-section">
+                <h1></h1> <!-- Product Title -->
+                <h3></h3> <!-- Product Price -->
+                <p></p> <!-- Product Description -->
+                <button>Add to Cart <i class="fa fa-shopping-cart"></i></button>
+                <button>Buy Now</button><br>
+                
+                <p>Share this on:</p>
+                <a href="https://www.facebook.com/yourprofile" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/yourprofile" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/yourprofile" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://yourwebsite.com" target="_blank"><i class="fas fa-globe"></i></a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER START HERE -->
+    <footer>
+        <iframe src="footer.html" width="100%" height="250" frameborder="0" scrolling="no"></iframe>
+    </footer>
+    
+    <!-- Include JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

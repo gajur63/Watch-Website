@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Watchex</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        /* LOGIN PAGE SPECIFIC STYLES */
+        .login-page-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .login-wrapper {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .login-content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .login-form-section {
+            flex: 1;
+            padding: 50px 40px;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-form-section h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .login-form-section p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: poppins;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: #e74c3c;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+
+        .remember-forgot label {
+            display: flex;
+            align-items: center;
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .remember-forgot input[type="checkbox"] {
+            width: auto;
+            margin-right: 6px;
+            cursor: pointer;
+        }
+
+        .remember-forgot a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .remember-forgot a:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            font-family: poppins;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .signup-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .login-image-section {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            min-width: 300px;
+            color: white;
+            text-align: center;
+        }
+
+        .login-image-section h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .login-image-section p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+        }
+
+        .login-image-section i {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .divider {
+            width: 50px;
+            height: 3px;
+            background: white;
+            margin: 0 auto 20px;
+            border-radius: 2px;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: #27ae60;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-page-container {
+                min-height: auto;
+                padding: 20px 10px;
+            }
+
+            .login-content {
+                flex-direction: column;
+            }
+
+            .login-form-section {
+                padding: 40px 25px;
+            }
+
+            .login-form-section h1 {
+                font-size: 24px;
+            }
+
+            .login-image-section {
+                padding: 30px 20px;
+            }
+
+            .login-image-section h2 {
+                font-size: 22px;
+            }
+
+            .login-image-section i {
+                font-size: 60px;
+            }
+
+            .form-group input {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+            .login-btn {
+                padding: 11px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-form-section {
+                padding: 30px 15px;
+            }
+
+            .login-form-section h1 {
+                font-size: 20px;
+            }
+
+            .login-image-section {
+                padding: 25px 15px;
+                min-width: 100%;
+            }
+
+            .login-image-section h2 {
+                font-size: 18px;
+            }
+
+            .login-image-section i {
+                font-size: 50px;
+            }
+
+            .login-image-section p {
+                font-size: 12px;
+            }
+
+            .form-group label {
+                font-size: 13px;
+            }
+
+            .form-group input {
+                padding: 10px 10px;
+                font-size: 12px;
+            }
+
+            .remember-forgot {
+                font-size: 12px;
+            }
+
+            .signup-link {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER START HERE -->
+    <header>
+        <iframe src="header.html" width="100%" height="220" frameborder="0" scrolling="no"></iframe>
+    </header>
+    <!-- HEADER END HERE -->
+
+    <!-- LOGIN PAGE START HERE -->
+    <div class="login-page-container">
+        <div class="login-wrapper">
+            <div class="login-content">
+                <!-- Login Form Section -->
+                <div class="login-form-section">
+                    <h1>Login</h1>
+                    <p>Welcome back! Please login to your account</p>
+
+                    <div class="success-message" id="successMessage">
+                        ✓ Login successful! Redirecting...
+                    </div>
+
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                placeholder="Enter your email"
+                                required
+                            >
+                            <div class="error-message" id="emailError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <div class="error-message" id="passwordError"></div>
+                        </div>
+
+                        <div class="remember-forgot">
+                            <label>
+                                <input type="checkbox" id="rememberMe">
+                                Remember me
+                            </label>
+                            <a href="#">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="login-btn">Login</button>
+
+                        <div class="signup-link">
+                            Don't have an account? <a href="register.html">Sign up here</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Login Image Section -->
+                <div class="login-image-section">
+                    <div>
+                        <i class="fas fa-lock"></i>
+                        <div class="divider"></div>
+                        <h2>Secure Access</h2>
+                        <p>Your account is protected with industry-leading security. Login securely and explore our amazing watch collection.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- LOGIN PAGE END HERE -->
+
+    <!-- FOOTER START HERE -->
+    <footer>
+        <iframe src="footer.html" width="100%" height="250" frameborder="0" scrolling="no"></iframe>
+    </footer>
+    <!-- FOOTER END HERE -->
+
+    <script src="script.js"></script>
+    <script>
+        // Login Form Validation
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Clear previous errors
+            document.getElementById('emailError').classList.remove('show');
+            document.getElementById('passwordError').classList.remove('show');
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            let isValid = true;
+
+            // Email validation
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (email === '') {
+                document.getElementById('emailError').textContent = 'Email is required';
+                document.getElementById('emailError').classList.add('show');
+                document.getElementById('email').classList.add('error');
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email address';
+                document.getElementById('emailError').classList.add('show');
+                document.getElementById('email').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('email').classList.remove('error');
+            }
+
+            // Password validation
+            if (password === '') {
+                document.getElementById('passwordError').textContent = 'Password is required';
+                document.getElementById('passwordError').classList.add('show');
+                document.getElementById('password').classList.add('error');
+                isValid = false;
+            } else if (password.length < 6) {
+                document.getElementById('passwordError').textContent = 'Password must be at least 6 characters';
+                document.getElementById('passwordError').classList.add('show');
+                document.getElementById('password').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('password').classList.remove('error');
+            }
+
+            if (isValid) {
+                // Store login info
+                const loginData = {
+                    email: email,
+                    rememberMe: rememberMe,
+                    loginTime: new Date().toISOString()
+                };
+                localStorage.setItem('watchexUser', JSON.stringify(loginData));
+
+                // Show success message
+                const successMsg = document.getElementById('successMessage');
+                successMsg.classList.add('show');
+
+                // Redirect after 1.5 seconds
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            }
+        });
+
+        // Clear error on input focus
+        ['email', 'password'].forEach(id => {
+            document.getElementById(id).addEventListener('focus', function() {
+                this.classList.remove('error');
+                const errorId = id + 'Error';
+                document.getElementById(errorId).classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>

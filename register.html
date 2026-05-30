@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Watchex</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        /* REGISTER PAGE SPECIFIC STYLES */
+        .register-page-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+        }
+
+        .register-wrapper {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .register-content {
+            display: flex;
+            flex-wrap: wrap;
+            flex-direction: row-reverse;
+        }
+
+        .register-form-section {
+            flex: 1;
+            padding: 50px 40px;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .register-form-section h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .register-form-section p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: poppins;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #f5576c;
+            box-shadow: 0 0 10px rgba(245, 87, 108, 0.1);
+        }
+
+        .form-group input.error,
+        .form-group select.error {
+            border-color: #e74c3c;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .terms-checkbox input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+            margin-top: 3px;
+            cursor: pointer;
+        }
+
+        .terms-checkbox label {
+            margin: 0;
+            cursor: pointer;
+            line-height: 1.5;
+        }
+
+        .terms-checkbox a {
+            color: #f5576c;
+            text-decoration: none;
+        }
+
+        .terms-checkbox a:hover {
+            text-decoration: underline;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            font-family: poppins;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .register-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #f5576c;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .register-image-section {
+            flex: 1;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            min-width: 300px;
+            color: white;
+            text-align: center;
+        }
+
+        .register-image-section h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .register-image-section p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+        }
+
+        .register-image-section i {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .divider {
+            width: 50px;
+            height: 3px;
+            background: white;
+            margin: 0 auto 20px;
+            border-radius: 2px;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: #27ae60;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .register-page-container {
+                min-height: auto;
+                padding: 20px 10px;
+            }
+
+            .register-content {
+                flex-direction: column-reverse;
+            }
+
+            .register-form-section {
+                padding: 40px 25px;
+            }
+
+            .register-form-section h1 {
+                font-size: 24px;
+            }
+
+            .register-image-section {
+                padding: 30px 20px;
+            }
+
+            .register-image-section h2 {
+                font-size: 22px;
+            }
+
+            .register-image-section i {
+                font-size: 60px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group input,
+            .form-group select {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+            .register-btn {
+                padding: 11px;
+                font-size: 14px;
+            }
+
+            .terms-checkbox {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .register-form-section {
+                padding: 30px 15px;
+            }
+
+            .register-form-section h1 {
+                font-size: 20px;
+            }
+
+            .register-image-section {
+                padding: 25px 15px;
+                min-width: 100%;
+            }
+
+            .register-image-section h2 {
+                font-size: 18px;
+            }
+
+            .register-image-section i {
+                font-size: 50px;
+            }
+
+            .register-image-section p {
+                font-size: 12px;
+            }
+
+            .form-group label {
+                font-size: 13px;
+            }
+
+            .form-group input,
+            .form-group select {
+                padding: 10px 10px;
+                font-size: 12px;
+            }
+
+            .register-btn {
+                padding: 11px;
+                font-size: 13px;
+            }
+
+            .login-link {
+                font-size: 12px;
+            }
+
+            .form-row {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER START HERE -->
+    <header>
+        <iframe src="header.html" width="100%" height="220" frameborder="0" scrolling="no"></iframe>
+    </header>
+    <!-- HEADER END HERE -->
+
+    <!-- REGISTER PAGE START HERE -->
+    <div class="register-page-container">
+        <div class="register-wrapper">
+            <div class="register-content">
+                <!-- Register Form Section -->
+                <div class="register-form-section">
+                    <h1>Create Account</h1>
+                    <p>Join Watchex and discover amazing watches</p>
+
+                    <div class="success-message" id="successMessage">
+                        ✓ Registration successful! Redirecting to login...
+                    </div>
+
+                    <form id="registerForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input 
+                                    type="text" 
+                                    id="firstName" 
+                                    placeholder="First name"
+                                    required
+                                >
+                                <div class="error-message" id="firstNameError"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input 
+                                    type="text" 
+                                    id="lastName" 
+                                    placeholder="Last name"
+                                    required
+                                >
+                                <div class="error-message" id="lastNameError"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                placeholder="Enter your email"
+                                required
+                            >
+                            <div class="error-message" id="emailError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                placeholder="Enter your phone number"
+                                required
+                            >
+                            <div class="error-message" id="phoneError"></div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    placeholder="Enter password"
+                                    required
+                                >
+                                <div class="error-message" id="passwordError"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm Password</label>
+                                <input 
+                                    type="password" 
+                                    id="confirmPassword" 
+                                    placeholder="Confirm password"
+                                    required
+                                >
+                                <div class="error-message" id="confirmPasswordError"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input 
+                                type="text" 
+                                id="address" 
+                                placeholder="Enter your address"
+                                required
+                            >
+                            <div class="error-message" id="addressError"></div>
+                        </div>
+
+                        <div class="terms-checkbox">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <label for="agreeTerms">
+                                I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                            <div class="error-message" id="termsError"></div>
+                        </div>
+
+                        <button type="submit" class="register-btn">Create Account</button>
+
+                        <div class="login-link">
+                            Already have an account? <a href="login.html">Login here</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Register Image Section -->
+                <div class="register-image-section">
+                    <div>
+                        <i class="fas fa-user-plus"></i>
+                        <div class="divider"></div>
+                        <h2>Join Us Today</h2>
+                        <p>Create your account and get exclusive access to our premium watch collection, special offers, and personalized recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- REGISTER PAGE END HERE -->
+
+    <!-- FOOTER START HERE -->
+    <footer>
+        <iframe src="footer.html" width="100%" height="250" frameborder="0" scrolling="no"></iframe>
+    </footer>
+    <!-- FOOTER END HERE -->
+
+    <script src="script.js"></script>
+    <script>
+        // Register Form Validation
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+            document.querySelectorAll('input, select').forEach(el => el.classList.remove('error'));
+
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const address = document.getElementById('address').value.trim();
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+
+            let isValid = true;
+
+            // First Name validation
+            if (firstName === '') {
+                document.getElementById('firstNameError').textContent = 'First name is required';
+                document.getElementById('firstNameError').classList.add('show');
+                document.getElementById('firstName').classList.add('error');
+                isValid = false;
+            } else if (firstName.length < 2) {
+                document.getElementById('firstNameError').textContent = 'First name must be at least 2 characters';
+                document.getElementById('firstNameError').classList.add('show');
+                document.getElementById('firstName').classList.add('error');
+                isValid = false;
+            }
+
+            // Last Name validation
+            if (lastName === '') {
+                document.getElementById('lastNameError').textContent = 'Last name is required';
+                document.getElementById('lastNameError').classList.add('show');
+                document.getElementById('lastName').classList.add('error');
+                isValid = false;
+            } else if (lastName.length < 2) {
+                document.getElementById('lastNameError').textContent = 'Last name must be at least 2 characters';
+                document.getElementById('lastNameError').classList.add('show');
+                document.getElementById('lastName').classList.add('error');
+                isValid = false;
+            }
+
+            // Email validation
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (email === '') {
+                document.getElementById('emailError').textContent = 'Email is required';
+                document.getElementById('emailError').classList.add('show');
+                document.getElementById('email').classList.add('error');
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email address';
+                document.getElementById('emailError').classList.add('show');
+                document.getElementById('email').classList.add('error');
+                isValid = false;
+            }
+
+            // Phone validation
+            const phoneRegex = /^[0-9]{10,}$/;
+            if (phone === '') {
+                document.getElementById('phoneError').textContent = 'Phone number is required';
+                document.getElementById('phoneError').classList.add('show');
+                document.getElementById('phone').classList.add('error');
+                isValid = false;
+            } else if (!phoneRegex.test(phone.replace(/\D/g, ''))) {
+                document.getElementById('phoneError').textContent = 'Please enter a valid phone number';
+                document.getElementById('phoneError').classList.add('show');
+                document.getElementById('phone').classList.add('error');
+                isValid = false;
+            }
+
+            // Password validation
+            if (password === '') {
+                document.getElementById('passwordError').textContent = 'Password is required';
+                document.getElementById('passwordError').classList.add('show');
+                document.getElementById('password').classList.add('error');
+                isValid = false;
+            } else if (password.length < 6) {
+                document.getElementById('passwordError').textContent = 'Password must be at least 6 characters';
+                document.getElementById('passwordError').classList.add('show');
+                document.getElementById('password').classList.add('error');
+                isValid = false;
+            }
+
+            // Confirm Password validation
+            if (confirmPassword !== password) {
+                document.getElementById('confirmPasswordError').textContent = 'Passwords do not match';
+                document.getElementById('confirmPasswordError').classList.add('show');
+                document.getElementById('confirmPassword').classList.add('error');
+                isValid = false;
+            }
+
+            // Address validation
+            if (address === '') {
+                document.getElementById('addressError').textContent = 'Address is required';
+                document.getElementById('addressError').classList.add('show');
+                document.getElementById('address').classList.add('error');
+                isValid = false;
+            }
+
+            // Terms validation
+            if (!agreeTerms) {
+                document.getElementById('termsError').textContent = 'You must agree to the terms';
+                document.getElementById('termsError').classList.add('show');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Store registration data
+                const userData = {
+                    firstName: firstName,
+                    lastName: lastName,
+                    email: email,
+                    phone: phone,
+                    address: address,
+                    registrationTime: new Date().toISOString()
+                };
+                localStorage.setItem('watchexNewUser', JSON.stringify(userData));
+
+                // Show success message
+                const successMsg = document.getElementById('successMessage');
+                successMsg.classList.add('show');
+
+                // Redirect to login after 1.5 seconds
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+            }
+        });
+
+        // Clear error on input focus
+        ['firstName', 'lastName', 'email', 'phone', 'password', 'confirmPassword', 'address'].forEach(id => {
+            document.getElementById(id).addEventListener('focus', function() {
+                this.classList.remove('error');
+                const errorId = id + 'Error';
+                document.getElementById(errorId).classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>

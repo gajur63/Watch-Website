@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        .nav-link-container a {
+    position: relative;
+    transition: color 0.3s ease-in-out;
+}
+
+.nav-link-container a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 2px;
+    background-color: rgb(0, 0, 0);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease-in-out;
+}
+
+.nav-link-container a:hover {
+    color: rgb(0, 0, 0); /* Change color on hover */
+}
+
+.nav-link-container a:hover::after {
+    transform: scaleX(1); /* Underline animation */
+}
+
+       
+
+    </style>
+</head>
+<body>
+    <div class="header-main-container">
+            
+        <div class="logo-container">
+            <img src="watchx-logo.png" width="100px" alt="">
+        </div>
+            <div class="nav-link-container">
+            
+                <center>
+                    <a href="index.html" target="_blank">Home</a>
+                    <a href="shop.html" target="_blank">Shop</a>
+                    <a href="about-us.html" target="_blank">About us</a>
+                    <a href="contact-us.html" target="_blank">Contact us</a>
+                    <a href="blog.html" target="_blank">Blog</a>
+                    <a href="reserch.html" target="_blank">Research</a>
+                    <a href="login.html" target="_blank">Login</a>
+                </center>
+    
+    </div>
+    <div class="cart-container">
+        <i class="fas fa-shopping-bag"></i>
+        <i class="fas fa-user"></i>
+    </div>
+   
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+     .sidebar{
+        padding: 30px 120px 10px 30px;
+        margin-right: 20px;
+        color: white;
+     }
+     label {
+        font-size: 18px;
+        
+     }
+  </style>
+</head>
+<body>
+      <!--HEADER START HERE-->
+      <header>
+        <iframe src="header.html" width="100%" height="220" frameborder="0" scrolling="no"></iframe>
+    </header>
+    <!--HEADER END HERE-->
+
+    <section id="shop-main-container" style="display: flex; margin-top: -80px;">
+
+        <aside class="sidebar" style="background-color: #5e17eb; border-radius: 4px;">
+          
+            <form>
+                <h5>search</h5>
+                <input type="search" placeholder="search here..." style="padding: 10px 30px; border-radius: 4px; border: none;"><br>
+                <h5>Categories</h5>
+            
+                <label>
+                <input type="checkbox" name="category" value="Men">
+                Men
+            </label>
+            <br>
+            <label>
+                <input type="checkbox" name="category" value="Women">
+                Women
+            </label>
+            <br>
+            <label>
+                <input type="checkbox" name="category" value="Child">
+                Child
+            </label> <br>
+
+            
+                <label for="priceRange">Select Price: </label> <br>
+                <input type="range" id="priceRange" name="priceRange" min="0" max="1000" step="50" value="500" oninput="document.getElementById('priceValue').textContent = this.value">
+                <span id="priceValue">500</span>
+
+                
+                    
+                        <h5>Color Family:</h5>
+                        <label>
+                            <input type="checkbox" name="colorFamily" value="Red">
+                            Red
+                        </label>
+                        <br>
+                        <label>
+                            <input type="checkbox" name="colorFamily" value="Blue">
+                            Blue
+                        </label>
+                        <br>
+                        <label>
+                            <input type="checkbox" name="colorFamily" value="Green">
+                            Green
+                        </label>
+                        <br>
+                        <label>
+                            <input type="checkbox" name="colorFamily" value="Yellow">
+                            Yellow
+                        </label>
+                        <br>
+                        <label>
+                            <input type="checkbox" name="colorFamily" value="Purple">
+                            Purple
+                        </label>
+                    </fieldset>
+                
+                
+            </form>
+            
+        </aside>
+
+        <div class="product-showcase-main-container">
+
+            <div class="product-container">
+                <div class="product-showcase-main-container">
+                    <div class="product-container">
+                        <a href="single-product-page.html?image=image/product1.png&title=Amazfit bip+5+pink&price=6499&description=The+Amazfit+Bip+5+Pink+is+a+lightweight+stylish+smartwatch+with+fitness+tracking+heart+rate+monitoring+sleep+tracking+long+battery+life.+It's+perfect+for+staying+active+while+keeping+connected.">
+                        <img src="image/product1.png" height="250" alt="product image">
+                       
+                        <h3>Amazfit Bip 5 - Pink</h3>
+                    </a>
+                        <p>Women</p>
+                        <h5>RS 6499/- ONLY</h5>
+                        <button class="cart-button">
+                           Add to cart<i class="fas fa-shopping-cart"></i> 
+                        </button>
+                        <button class="wishlist">
+                            <i class="fas fa-heart"></i> 
+                         </button>
+                        </div>
+                        
+                    </div>
+    
+            </div>
+            
+    
+            <div class="product-container">
+                <div class="product-showcase-main-container">
+                    <div class="product-container">
+                        <a href="single-product-page.html?image=image/product2.png&title=Fitbit+Versa+4+watch&price=2499&description=The+Fitbit+Versa+4+is+a+smart+watch+designed+for+fitness+and+everyday+use,+featuring+activity+tracking,+heart+rate+monitoring,+sleep+tracking,+and+smart+notifications.+With+a+sleek+design+and+long+battery+life,+it's+perfect+for+staying+active+and+connected+all+day.">
+                        <img src="image/product2.png" height="250" alt="product image">
+                        <h3>Fitbit Versa 4 watch</h3>
+                    </a>
+                        <p>Kids</p>
+                        <h5>RS 2499/- ONLY</h5>
+                        <button class="cart-button">
+                           Add to cart<i class="fas fa-shopping-cart"></i> 
+                        </button>
+                        <button class="wishlist">
+                            <i class="fas fa-heart"></i> 
+                         </button>
+                        </div>
+                        
+                    </div>
+    
+            </div>
+    
+            <div class="product-container">
+                <div class="product-showcase-main-container">
+                    <div class="product-container">
+                        <a href="single-product-page.html?image=image/product3.png&title=Garmin+Forerunner&price=4499&description=The+Garmin+Forerunner+Men+is+a+high-performance+smartwatch+designed+for+athletes+and+outdoor+enthusiasts,+offering+advanced+fitness+tracking,+heart+rate+monitoring,+GPS+navigation,+and+long+battery+life.+With+a+durable+design+and+smart+features,+it's+perfect+for+men+looking+to+track+their+workouts+and+stay+connected.">
+                        <img src="image/product3.png" height="250" alt="product image">
+                        <h3>Garmin Forerunner</h3>
+                        </a>
+                        <p>Men</p>
+                        <h5>RS 4499/- ONLY</h5>
+                        <button class="cart-button">
+                           Add to cart<i class="fas fa-shopping-cart"></i> 
+                        </button>
+                        <button class="wishlist">
+                            <i class="fas fa-heart"></i> 
+                         </button>
+                        </div>
+                        
+                    </div>
+            </div>
+
+
+
+            <div class="product-showcase-main-container">
+
+                <div class="product-container">
+                    <div class="product-showcase-main-container">
+                        <div class="product-container">
+                            <a href="single-product-page.html?image=image/product4.png&title=Withit+Deca+watch&price=3499&description=The+Withit+Deca+watch+is+a+modern+smartwatch+designed+for+fitness+and+daily+use,+offering+features+like+activity+tracking,+heart+rate+monitoring,+sleep+analysis,+and+smart+notifications.+Its+stylish+design+and+durable+build+make+it+ideal+for+those+looking+to+stay+active+and+connected.">
+                            <img src="image/product4.png" height="250" alt="product image">
+                            <h3>Withit Deca watch</h3>
+                            </a>
+                            <p>Kids</p>
+                            <h5>RS 3499/- ONLY</h5>
+                            <button class="cart-button">
+                               Add to cart<i class="fas fa-shopping-cart"></i> 
+                            </button>
+                            <button class="wishlist">
+                                <i class="fas fa-heart"></i> 
+                             </button>
+                            </div>
+                            
+                        </div>
+        
+                </div>
+                
+        
+                <div class="product-container">
+                    <div class="product-showcase-main-container">
+                        <div class="product-container">
+                            <img src="image/product5.png" height="250" alt="product image">
+                            <h3>Garmin venue</h3>
+                            <p>Men</p>
+                            <h5>RS 8499/- ONLY</h5>
+                            <button class="cart-button">
+                               Add to cart<i class="fas fa-shopping-cart"></i> 
+                            </button>
+                            <button class="wishlist">
+                                <i class="fas fa-heart"></i> 
+                             </button>
+                            </div>
+                            
+                        </div>
+        
+                </div>
+        
+                <div class="product-container">
+                    <div class="product-showcase-main-container">
+                        <div class="product-container">
+                            <img src="image/product6.png" height="250" alt="product image">
+                            <h3>Fitbit Versa 4 </h3>
+                            <p>Men</p>
+                            <h5>RS 12,499/- ONLY</h5>
+                            <button class="cart-button">
+                               Add to cart<i class="fas fa-shopping-cart"></i> 
+                            </button>
+                            <button class="wishlist">
+                                <i class="fas fa-heart"></i> 
+                             </button>
+                            </div>
+                            
+                        </div>
+                </div>
+
+
+
+
+               
+
+                    <div class="product-container">
+                        <div class="product-showcase-main-container">
+                            <div class="product-container">
+                                <img src="image/product7.png" height="250" alt="product image">
+                                <h3>Fitbit Versa 4 Copper</h3>
+                                <p>Women</p>
+                                <h5>RS 9499/- ONLY</h5>
+                                <button class="cart-button">
+                                   Add to cart<i class="fas fa-shopping-cart"></i> 
+                                </button>
+                                <button class="wishlist">
+                                    <i class="fas fa-heart"></i> 
+                                 </button>
+                                </div>
+                                
+                            </div>
+            
+                    </div>
+                    
+            
+                    <div class="product-container">
+                        <div class="product-showcase-main-container">
+                            <div class="product-container">
+                                <img src="image/product10.png" height="250" alt="product image">
+                                <h3>Cosjoype watch</h3>
+                                <p>kids</p>
+                                <h5>RS 4499/- ONLY</h5>
+                                <button class="cart-button">
+                                   Add to cart<i class="fas fa-shopping-cart"></i> 
+                                </button>
+                                <button class="wishlist">
+                                    <i class="fas fa-heart"></i> 
+                                 </button>
+                                </div>
+                                
+                            </div>
+            
+                    </div>
+            
+                    <div class="product-container">
+                        <div class="product-showcase-main-container">
+                            <div class="product-container">
+                                <img src="image/product9.png" height="250" alt="product image">
+                                <h3>Puqo Wearables</h3>
+                                <p>Men</p>
+                                <h5>RS 7499/- ONLY</h5>
+                                <button class="cart-button">
+                                   Add to cart<i class="fas fa-shopping-cart"></i> 
+                                </button>
+                                <button class="wishlist">
+                                    <i class="fas fa-heart"></i> 
+                                 </button>
+                                </div>
+                                
+                            </div>
+                    </div>
+
+
+                    
+    
+    
+           
+        
+         </div>
+    <!--PRODUCT SHOWCASE SECTION END HERE-->
+    </section>
+
+    <!--FOOTER START HERE-->
+
+    <footer>
+        <iframe src="footer.html" width="100%" height="250" frameborder="0" scrolling="no"></iframe>
+    </footer>
+<!--FOOTER END HERE HERE--> 
+</body>
+</html>
